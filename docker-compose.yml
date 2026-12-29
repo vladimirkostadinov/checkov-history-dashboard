@@ -1,0 +1,34 @@
+services:
+  ingest:
+    build: ./watcher
+    restart: unless-stopped
+    environment:
+      SCANS_DIR: /scans
+      DB_PATH: /data/checkov.db
+      POLL_INTERVAL: "10"
+      # keep only the last N days of scan history; 0 = keep everything forever
+      RETENTION_DAYS: "180"
+      # how often to look for and delete expired scans: 1 = once a day
+      # (the cleanup always runs once at startup too)
+      # RETENTION_INTERVAL_DAYS: "1"
+    volumes:
+      - ./scans:/scans
+      - ./data:/data
+
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: unless-stopped
+    depends_on:
+      - ingest
+    ports:
+      - "3000:3000"
+    environment:
+      GF_INSTALL_PLUGINS: frser-sqlite-datasource
+      # anonymous read-only access; remove these two lines to require login
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_ANONYMOUS_HIDE_VERSION: "true"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ./data:/data:ro

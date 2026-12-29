@@ -1,0 +1,87 @@
+{
+  "result": {
+    "terraform": {
+      "passed_checks": [
+        {
+          "check_id": "CKV_AWS_18",
+          "check_name": "S3 bucket has encryption enabled",
+          "resource": "aws_s3_bucket.logs",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/s3-policies/s3-16-s3-bucket-has-encryption-enabled",
+          "file_path": "modules/s3/main.tf",
+          "file_line_range": [
+            12,
+            45
+          ]
+        },
+        {
+          "check_id": "CKV_AWS_145",
+          "check_name": "S3 bucket replication enabled",
+          "resource": "aws_s3_bucket.logs",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/s3-policies/s3-24-s3-bucket-replication-enabled",
+          "file_path": "modules/s3/main.tf",
+          "file_line_range": [
+            12,
+            45
+          ]
+        },
+        {
+          "check_id": "CKV_AWS_21",
+          "check_name": "IAM policy should not have a policy with full administrative privileges",
+          "resource": "aws_iam_policy.admin",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/iam-policies/iam-21-iam-policy-should-not-have-a-policy-with-full-administrative-privileges",
+          "file_path": "policies/admin.tf",
+          "file_line_range": [
+            1,
+            30
+          ]
+        },
+        {
+          "check_id": "CKV_AWS_41",
+          "check_name": "Ensure no hard coded AWS access key and secret key exists in provider",
+          "resource": "provider",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws/aws-41-ensure-no-hard-coded-aws-access-key-and-secret-key-exists-in-provider",
+          "file_path": "main.tf",
+          "file_line_range": [
+            1,
+            20
+          ]
+        }
+      ],
+      "failed_checks": [
+        {
+          "check_id": "CKV_AWS_33",
+          "check_name": "KMS rotation is enabled",
+          "resource": "aws_kms_key.secrets",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kms-policies/kms-33-kms-rotation-is-enabled",
+          "file_path": "modules/kms/main.tf",
+          "file_line_range": [
+            15,
+            38
+          ]
+        },
+        {
+          "check_id": "CKV_AWS_88",
+          "check_name": "EC2 autoscaling group associated ELB has health check configured",
+          "resource": "aws_autoscaling_group.web",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws/aws-88-ec2-autoscaling-group-associated-elb-has-health-check",
+          "file_path": "modules/asg/main.tf",
+          "file_line_range": [
+            20,
+            64
+          ]
+        }
+      ],
+      "skipped_checks": [],
+      "parser_error": 0
+    }
+  },
+  "summary": {
+    "passed": 4,
+    "failed": 2,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 0,
+    "checkov_version": "3.2.400"
+  },
+  "url": "https://www.checkov.io/"
+}

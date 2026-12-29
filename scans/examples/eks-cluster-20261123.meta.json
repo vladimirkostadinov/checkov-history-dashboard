@@ -1,0 +1,7 @@
+{
+  "repo": "platform/eks-cluster",
+  "branch": "main",
+  "commit": "ed610fa",
+  "environment": "staging",
+  "timestamp": "2026-11-23T08:25:00Z"
+}

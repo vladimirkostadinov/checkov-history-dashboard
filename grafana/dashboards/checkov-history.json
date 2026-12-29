@@ -1,0 +1,1260 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Number of stored Checkov runs in the selected time range.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5794F2"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT count(*) AS runs FROM runs WHERE CAST(strftime('%s', scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote}))",
+          "queryText": "SELECT count(*) AS runs FROM runs WHERE CAST(strftime('%s', scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote}))",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Total runs",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Failed checks of the most recent run.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT total_failed AS failed FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) ORDER BY scanned_at DESC LIMIT 1",
+          "queryText": "SELECT total_failed AS failed FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) ORDER BY scanned_at DESC LIMIT 1",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Failed (last run)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT total_passed AS passed FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) ORDER BY scanned_at DESC LIMIT 1",
+          "queryText": "SELECT total_passed AS passed FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) ORDER BY scanned_at DESC LIMIT 1",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Passed (last run)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "yellow",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT total_skipped AS skipped FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) ORDER BY scanned_at DESC LIMIT 1",
+          "queryText": "SELECT total_skipped AS skipped FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) ORDER BY scanned_at DESC LIMIT 1",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Skipped (last run)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Share of passing checks among pass/fail decisions of the most recent run.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 60
+              },
+              {
+                "color": "green",
+                "value": 90
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 8,
+        "x": 16,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT CAST(round(100.0 * total_passed / max(total_passed + total_failed, 1), 1) AS REAL) AS compliance FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) ORDER BY scanned_at DESC LIMIT 1",
+          "queryText": "SELECT CAST(round(100.0 * total_passed / max(total_passed + total_failed, 1), 1) AS REAL) AS compliance FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) ORDER BY scanned_at DESC LIMIT 1",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Compliance rate (last run)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Passed / failed / skipped checks across all repositories over time. One point per scan.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "bars",
+            "fillOpacity": 100,
+            "lineWidth": 0,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "failed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#F2495C",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "skipped"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#FADE2A",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "passed"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#73BF69",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT scanned_at AS time, sum(total_failed) AS failed, sum(total_passed) AS passed, sum(total_skipped) AS skipped FROM runs WHERE CAST(strftime('%s', scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) GROUP BY time ORDER BY time",
+          "queryText": "SELECT scanned_at AS time, sum(total_failed) AS failed, sum(total_passed) AS passed, sum(total_skipped) AS skipped FROM runs WHERE CAST(strftime('%s', scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) GROUP BY time ORDER BY time",
+          "queryType": "time series",
+          "timeColumns": [
+            "time"
+          ],
+          "refId": "A"
+        }
+      ],
+      "title": "Checks over time",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Failed checks broken down by repository (stacked).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "bars",
+            "fillOpacity": 100,
+            "lineWidth": 0,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "id": 7,
+      "options": {
+        "legend": {
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT strftime('%Y-%m-%dT%H:%M:%SZ', scanned_at, 'start of day') AS time, repo, sum(total_failed) AS failed FROM runs WHERE CAST(strftime('%s', scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) GROUP BY time, repo ORDER BY time",
+          "queryText": "SELECT strftime('%Y-%m-%dT%H:%M:%SZ', scanned_at, 'start of day') AS time, repo, sum(total_failed) AS failed FROM runs WHERE CAST(strftime('%s', scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote})) GROUP BY time, repo ORDER BY time",
+          "queryType": "time series",
+          "timeColumns": [
+            "time"
+          ],
+          "refId": "A"
+        }
+      ],
+      "title": "Failed checks by repository",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Most frequently failing checks with CRITICAL or HIGH severity (from scan output or the bundled severity mapping).",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "#F2495C",
+            "mode": "fixed"
+          },
+          "custom": {
+            "axisPlacement": "auto",
+            "drawStyle": "bars",
+            "fillOpacity": 100,
+            "lineWidth": 0
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "critical"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C4162A"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "high"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9830"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 13
+      },
+      "id": 8,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.8,
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "orientation": "horizontal",
+        "showValue": "auto",
+        "stacking": "normal",
+        "text": {},
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        },
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 0
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT r.check_id AS \"check\", CAST(sum(CASE WHEN r.severity = 'CRITICAL' THEN 1 ELSE 0 END) AS INTEGER) AS critical, CAST(sum(CASE WHEN r.severity = 'HIGH' THEN 1 ELSE 0 END) AS INTEGER) AS high FROM results r WHERE r.status = 'failed' AND ifnull(r.severity, '') IN ('CRITICAL', 'HIGH') AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND r.run_id IN (SELECT id FROM runs WHERE CAST(strftime('%s', scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote}))) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote})) GROUP BY r.check_id ORDER BY critical + high DESC, critical DESC LIMIT 10",
+          "queryText": "SELECT r.check_id AS \"check\", CAST(sum(CASE WHEN r.severity = 'CRITICAL' THEN 1 ELSE 0 END) AS INTEGER) AS critical, CAST(sum(CASE WHEN r.severity = 'HIGH' THEN 1 ELSE 0 END) AS INTEGER) AS high FROM results r WHERE r.status = 'failed' AND ifnull(r.severity, '') IN ('CRITICAL', 'HIGH') AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND r.run_id IN (SELECT id FROM runs WHERE CAST(strftime('%s', scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(commit_sha, '') IN (${commit:singlequote}))) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote})) GROUP BY r.check_id ORDER BY critical + high DESC, critical DESC LIMIT 10",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Top critical and high severity failed checks",
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Most recent failed checks with repo and resource context.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "check_id"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 170
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "resource"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 260
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "file"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 220
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "line"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 13
+      },
+      "id": 9,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT datetime(u.scanned_at) AS scanned_at, u.repo, u.branch, r.check_id, ifnull(r.severity, 'UNKNOWN') AS severity, r.check_name, r.resource, ifnull(r.file_path, '') AS file, ifnull(r.line_start, 0) AS line FROM results r JOIN runs u ON u.id = r.run_id WHERE r.status = 'failed' AND CAST(strftime('%s', u.scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', u.scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR u.branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(u.environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(u.commit_sha, '') IN (${commit:singlequote})) AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote})) ORDER BY u.scanned_at DESC LIMIT 100",
+          "queryText": "SELECT datetime(u.scanned_at) AS scanned_at, u.repo, u.branch, r.check_id, ifnull(r.severity, 'UNKNOWN') AS severity, r.check_name, r.resource, ifnull(r.file_path, '') AS file, ifnull(r.line_start, 0) AS line FROM results r JOIN runs u ON u.id = r.run_id WHERE r.status = 'failed' AND CAST(strftime('%s', u.scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', u.scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR u.branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(u.environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(u.commit_sha, '') IN (${commit:singlequote})) AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote})) ORDER BY u.scanned_at DESC LIMIT 100",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Recent failed checks",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Every stored run in the selected time range.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "severity"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "CRITICAL": {
+                        "text": "CRITICAL",
+                        "color": "#F2495C",
+                        "index": 0
+                      },
+                      "HIGH": {
+                        "text": "HIGH",
+                        "color": "#FF9830",
+                        "index": 1
+                      },
+                      "MEDIUM": {
+                        "text": "MEDIUM",
+                        "color": "#FADE2A",
+                        "index": 2
+                      },
+                      "LOW": {
+                        "text": "LOW",
+                        "color": "#73BF69",
+                        "index": 3
+                      },
+                      "INFO": {
+                        "text": "INFO",
+                        "color": "#5794F2",
+                        "index": 4
+                      },
+                      "UNKNOWN": {
+                        "text": "UNKNOWN",
+                        "color": "#8e8e8e",
+                        "index": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "failed": {
+                        "text": "failed",
+                        "color": "#F2495C",
+                        "index": 0
+                      },
+                      "passed": {
+                        "text": "passed",
+                        "color": "#73BF69",
+                        "index": 1
+                      },
+                      "skipped": {
+                        "text": "skipped",
+                        "color": "#FADE2A",
+                        "index": 2
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 22
+      },
+      "id": 10,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "SELECT datetime(u.scanned_at) AS scanned_at, u.repo, u.branch, ifnull(u.commit_sha, '') AS \"commit\", ifnull(u.environment, '') AS environment, r.status, ifnull(r.severity, 'UNKNOWN') AS severity, r.check_id, r.check_name, r.resource, ifnull(r.file_path, '') AS file, ifnull(r.line_start, 0) AS line, r.framework FROM results r JOIN runs u ON u.id = r.run_id WHERE CAST(strftime('%s', u.scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', u.scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR u.branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(u.environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(u.commit_sha, '') IN (${commit:singlequote})) AND ('${status:csv}' = '-1' OR r.status IN (${status:singlequote})) AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote})) ORDER BY u.scanned_at DESC LIMIT 500",
+          "queryText": "SELECT datetime(u.scanned_at) AS scanned_at, u.repo, u.branch, ifnull(u.commit_sha, '') AS \"commit\", ifnull(u.environment, '') AS environment, r.status, ifnull(r.severity, 'UNKNOWN') AS severity, r.check_id, r.check_name, r.resource, ifnull(r.file_path, '') AS file, ifnull(r.line_start, 0) AS line, r.framework FROM results r JOIN runs u ON u.id = r.run_id WHERE CAST(strftime('%s', u.scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', u.scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR u.branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(u.environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(u.commit_sha, '') IN (${commit:singlequote})) AND ('${status:csv}' = '-1' OR r.status IN (${status:singlequote})) AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote})) ORDER BY u.scanned_at DESC LIMIT 500",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Check results (raw)",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Distinct issues (repo + branch + environment + check + resource + file) still failing in the most recent scan. An issue that passes or is skipped in the latest scan counts as closed.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 30
+      },
+      "id": 11,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "WITH fr AS (SELECT u.repo, u.branch, ifnull(u.environment, '') AS environment, u.scanned_at, r.check_id, r.check_name, r.resource, ifnull(r.file_path, '') AS file, ifnull(r.severity, 'UNKNOWN') AS severity FROM results r JOIN runs u ON u.id = r.run_id WHERE r.status = 'failed' AND CAST(strftime('%s', u.scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', u.scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR u.branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(u.environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(u.commit_sha, '') IN (${commit:singlequote})) AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote}))), latest AS (SELECT repo, branch, environment, MAX(scanned_at) AS last_scan FROM fr GROUP BY repo, branch, environment), open_issues AS (SELECT f.* FROM fr f JOIN latest l ON f.repo = l.repo AND f.branch = l.branch AND f.environment = l.environment AND f.scanned_at = l.last_scan) SELECT count(*) AS open_issues FROM open_issues",
+          "queryText": "WITH fr AS (SELECT u.repo, u.branch, ifnull(u.environment, '') AS environment, u.scanned_at, r.check_id, r.check_name, r.resource, ifnull(r.file_path, '') AS file, ifnull(r.severity, 'UNKNOWN') AS severity FROM results r JOIN runs u ON u.id = r.run_id WHERE r.status = 'failed' AND CAST(strftime('%s', u.scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', u.scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR u.branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(u.environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(u.commit_sha, '') IN (${commit:singlequote})) AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote}))), latest AS (SELECT repo, branch, environment, MAX(scanned_at) AS last_scan FROM fr GROUP BY repo, branch, environment), open_issues AS (SELECT f.* FROM fr f JOIN latest l ON f.repo = l.repo AND f.branch = l.branch AND f.environment = l.environment AND f.scanned_at = l.last_scan) SELECT count(*) AS open_issues FROM open_issues",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Open issues",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "checkov-sqlite"
+      },
+      "description": "Issues still failing in the most recent scan of each repository/branch/environment. first_seen is the first scan in the selected range where the issue failed; an issue leaves this list (closed) once the latest scan passes or skips it. Aging: green under 7 days, yellow from 7, red from 30.",
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "severity"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "CRITICAL": {
+                        "text": "CRITICAL",
+                        "color": "#F2495C",
+                        "index": 0
+                      },
+                      "HIGH": {
+                        "text": "HIGH",
+                        "color": "#FF9830",
+                        "index": 1
+                      },
+                      "MEDIUM": {
+                        "text": "MEDIUM",
+                        "color": "#FADE2A",
+                        "index": 2
+                      },
+                      "LOW": {
+                        "text": "LOW",
+                        "color": "#73BF69",
+                        "index": 3
+                      },
+                      "INFO": {
+                        "text": "INFO",
+                        "color": "#5794F2",
+                        "index": 4
+                      },
+                      "UNKNOWN": {
+                        "text": "UNKNOWN",
+                        "color": "#8e8e8e",
+                        "index": 5
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "days_open"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "yellow",
+                      "value": 7
+                    },
+                    {
+                      "color": "red",
+                      "value": 30
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 34
+      },
+      "id": 12,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "frser-sqlite-datasource",
+            "uid": "checkov-sqlite"
+          },
+          "rawQueryText": "WITH fr AS (SELECT u.repo, u.branch, ifnull(u.environment, '') AS environment, u.scanned_at, r.check_id, r.check_name, r.resource, ifnull(r.file_path, '') AS file, ifnull(r.severity, 'UNKNOWN') AS severity FROM results r JOIN runs u ON u.id = r.run_id WHERE r.status = 'failed' AND CAST(strftime('%s', u.scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', u.scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR u.branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(u.environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(u.commit_sha, '') IN (${commit:singlequote})) AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote}))), latest AS (SELECT repo, branch, environment, MAX(scanned_at) AS last_scan FROM fr GROUP BY repo, branch, environment), open_issues AS (SELECT f.* FROM fr f JOIN latest l ON f.repo = l.repo AND f.branch = l.branch AND f.environment = l.environment AND f.scanned_at = l.last_scan), first_seen AS (SELECT repo, branch, environment, check_id, resource, file, MIN(scanned_at) AS first_seen FROM fr GROUP BY repo, branch, environment, check_id, resource, file) SELECT o.repo, o.branch, o.environment, o.severity, o.check_id, o.check_name, o.resource, o.file, fs.first_seen, o.scanned_at AS last_seen, CAST(julianday('now') - julianday(fs.first_seen) AS INTEGER) AS days_open FROM open_issues o JOIN first_seen fs ON o.repo = fs.repo AND o.branch = fs.branch AND o.environment = fs.environment AND o.check_id = fs.check_id AND o.resource = fs.resource AND o.file = fs.file ORDER BY CASE o.severity WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 WHEN 'LOW' THEN 3 ELSE 4 END, days_open DESC",
+          "queryText": "WITH fr AS (SELECT u.repo, u.branch, ifnull(u.environment, '') AS environment, u.scanned_at, r.check_id, r.check_name, r.resource, ifnull(r.file_path, '') AS file, ifnull(r.severity, 'UNKNOWN') AS severity FROM results r JOIN runs u ON u.id = r.run_id WHERE r.status = 'failed' AND CAST(strftime('%s', u.scanned_at) AS INTEGER) >= $__from / 1000 AND CAST(strftime('%s', u.scanned_at) AS INTEGER) <= $__to / 1000 AND ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) AND ('${branch:csv}' = '-1' OR u.branch IN (${branch:singlequote})) AND ('${environment:csv}' = '-1' OR ifnull(u.environment, '') IN (${environment:singlequote})) AND ('${commit:csv}' = '-1' OR ifnull(u.commit_sha, '') IN (${commit:singlequote})) AND ('${severity:csv}' = '-1' OR ifnull(r.severity, '') IN (${severity:singlequote})) AND ('${check_id:csv}' = '-1' OR r.check_id IN (${check_id:singlequote})) AND ('${resource:csv}' = '-1' OR r.resource IN (${resource:singlequote}))), latest AS (SELECT repo, branch, environment, MAX(scanned_at) AS last_scan FROM fr GROUP BY repo, branch, environment), open_issues AS (SELECT f.* FROM fr f JOIN latest l ON f.repo = l.repo AND f.branch = l.branch AND f.environment = l.environment AND f.scanned_at = l.last_scan), first_seen AS (SELECT repo, branch, environment, check_id, resource, file, MIN(scanned_at) AS first_seen FROM fr GROUP BY repo, branch, environment, check_id, resource, file) SELECT o.repo, o.branch, o.environment, o.severity, o.check_id, o.check_name, o.resource, o.file, fs.first_seen, o.scanned_at AS last_seen, CAST(julianday('now') - julianday(fs.first_seen) AS INTEGER) AS days_open FROM open_issues o JOIN first_seen fs ON o.repo = fs.repo AND o.branch = fs.branch AND o.environment = fs.environment AND o.check_id = fs.check_id AND o.resource = fs.resource AND o.file = fs.file ORDER BY CASE o.severity WHEN 'CRITICAL' THEN 0 WHEN 'HIGH' THEN 1 WHEN 'MEDIUM' THEN 2 WHEN 'LOW' THEN 3 ELSE 4 END, days_open DESC",
+          "queryType": "table",
+          "refId": "A"
+        }
+      ],
+      "title": "Open issues (failing in latest scan)",
+      "type": "table"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 39,
+  "tags": [
+    "checkov",
+    "security",
+    "iac"
+  ],
+  "templating": {
+    "list": [
+      {
+        "allValue": "-1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "frser-sqlite-datasource",
+          "uid": "checkov-sqlite"
+        },
+        "definition": "SELECT DISTINCT repo FROM runs ORDER BY repo",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Repository",
+        "multi": true,
+        "name": "repo",
+        "options": [],
+        "query": "SELECT DISTINCT repo FROM runs ORDER BY repo",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "-1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "frser-sqlite-datasource",
+          "uid": "checkov-sqlite"
+        },
+        "definition": "SELECT DISTINCT branch FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) ORDER BY 1",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Branch",
+        "multi": true,
+        "name": "branch",
+        "options": [],
+        "query": "SELECT DISTINCT branch FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) ORDER BY 1",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "-1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "frser-sqlite-datasource",
+          "uid": "checkov-sqlite"
+        },
+        "definition": "SELECT DISTINCT ifnull(environment, '') FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) ORDER BY 1",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Environment",
+        "multi": true,
+        "name": "environment",
+        "options": [],
+        "query": "SELECT DISTINCT ifnull(environment, '') FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) ORDER BY 1",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "-1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "frser-sqlite-datasource",
+          "uid": "checkov-sqlite"
+        },
+        "definition": "SELECT DISTINCT ifnull(commit_sha, '') FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) ORDER BY 1",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Commit",
+        "multi": true,
+        "name": "commit",
+        "options": [],
+        "query": "SELECT DISTINCT ifnull(commit_sha, '') FROM runs WHERE ('${repo:csv}' = '-1' OR repo IN (${repo:singlequote})) ORDER BY 1",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "-1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "hide": 0,
+        "includeAll": true,
+        "label": "Status",
+        "multi": true,
+        "name": "status",
+        "options": [
+          {
+            "selected": false,
+            "text": "failed",
+            "value": "failed"
+          },
+          {
+            "selected": false,
+            "text": "passed",
+            "value": "passed"
+          },
+          {
+            "selected": false,
+            "text": "skipped",
+            "value": "skipped"
+          }
+        ],
+        "query": "failed,passed,skipped",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "allValue": "-1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "hide": 0,
+        "includeAll": true,
+        "label": "Severity",
+        "multi": true,
+        "name": "severity",
+        "options": [
+          {
+            "selected": false,
+            "text": "CRITICAL",
+            "value": "CRITICAL"
+          },
+          {
+            "selected": false,
+            "text": "HIGH",
+            "value": "HIGH"
+          },
+          {
+            "selected": false,
+            "text": "MEDIUM",
+            "value": "MEDIUM"
+          },
+          {
+            "selected": false,
+            "text": "LOW",
+            "value": "LOW"
+          },
+          {
+            "selected": false,
+            "text": "INFO",
+            "value": "INFO"
+          }
+        ],
+        "query": "CRITICAL,HIGH,MEDIUM,LOW,INFO",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "allValue": "-1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "frser-sqlite-datasource",
+          "uid": "checkov-sqlite"
+        },
+        "definition": "SELECT DISTINCT check_id FROM results r JOIN runs u ON u.id = r.run_id WHERE ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) ORDER BY check_id",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Checkov ID",
+        "multi": true,
+        "name": "check_id",
+        "options": [],
+        "query": "SELECT DISTINCT check_id FROM results r JOIN runs u ON u.id = r.run_id WHERE ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) ORDER BY check_id",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "allValue": "-1",
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "frser-sqlite-datasource",
+          "uid": "checkov-sqlite"
+        },
+        "definition": "SELECT DISTINCT resource FROM results r JOIN runs u ON u.id = r.run_id WHERE ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) ORDER BY resource",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Resource",
+        "multi": true,
+        "name": "resource",
+        "options": [],
+        "query": "SELECT DISTINCT resource FROM results r JOIN runs u ON u.id = r.run_id WHERE ('${repo:csv}' = '-1' OR u.repo IN (${repo:singlequote})) ORDER BY resource",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Checkov History",
+  "uid": "checkov-history",
+  "version": 17,
+  "weekStart": ""
+}

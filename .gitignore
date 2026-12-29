@@ -1,0 +1,35 @@
+# --- runtime data (the stack's only state lives here) ---
+# SQLite database, WAL/SHM side files, and online backups
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/backup-*.db
+
+# scan files dropped into the watched folder (real scans, not the demo)
+scans/*.json
+scans/*.meta.json
+# watcher moves processed/failed scans here - keep the folders out too
+scans/processed/
+scans/failed/
+
+# demo history stays tracked
+!scans/examples/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+
+# --- local config & secrets ---
+.env
+*.env.local
+
+# --- logs ---
+*.log
+logs/
+
+# --- editors & OS ---
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,54 @@
+{
+  "result": {
+    "terraform": {
+      "passed_checks": [
+        {
+          "check_id": "CKV_AWS_38",
+          "check_name": "Ensure EKS cluster has security groups configured",
+          "resource": "aws_eks_cluster.main",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-6",
+          "file_path": "modules/eks/main.tf",
+          "file_line_range": [
+            25,
+            80
+          ]
+        }
+      ],
+      "failed_checks": [
+        {
+          "check_id": "CKV_AWS_58",
+          "check_name": "EKS Cluster has secrets encrypted",
+          "resource": "aws_eks_cluster.main",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-8",
+          "file_path": "modules/eks/main.tf",
+          "file_line_range": [
+            25,
+            80
+          ]
+        },
+        {
+          "check_id": "CKV_AWS_96",
+          "check_name": "Ensure EKS control plane logging enabled",
+          "resource": "aws_eks_cluster.main",
+          "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-7",
+          "file_path": "modules/eks/main.tf",
+          "file_line_range": [
+            25,
+            80
+          ]
+        }
+      ],
+      "skipped_checks": [],
+      "parser_error": 0
+    }
+  },
+  "summary": {
+    "passed": 1,
+    "failed": 2,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 0,
+    "checkov_version": "3.2.382"
+  },
+  "url": "https://www.checkov.io/"
+}
